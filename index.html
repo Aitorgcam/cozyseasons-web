@@ -191,18 +191,9 @@
     display:inline-block;margin-top:20px;border:2px dashed var(--amber);border-radius:14px;
     padding:10px 20px;font-weight:800;letter-spacing:.14em;font-size:1.1rem;color:#ffe1b8;
   }
-  .newsletter-form label{display:block;font-weight:700;margin-bottom:8px}
-  .newsletter-row{display:flex;flex-wrap:wrap;gap:12px}
-  .newsletter-row input{
-    flex:1 1 240px;border:1.5px solid transparent;border-radius:999px;
-    background:var(--cream);color:#3d2620;padding:13px 22px;min-height:54px;
-  }
-  .newsletter-row button{
-    border:0;border-radius:999px;background:var(--terra);color:#fff7ea;
-    font-weight:800;padding:13px 28px;min-height:54px;
-  }
-  .newsletter-row button:hover{background:var(--terra-d)}
-  .newsletter-form small{display:block;color:#cdb09e;margin-top:14px;font-size:.9rem}
+  .newsletter-embed{background:var(--cream);border-radius:24px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+  .newsletter-embed iframe{display:block;width:100%;height:400px;border:0;border-radius:18px;background:var(--cream)}
+  .newsletter-embed small{display:block;color:#84655a;margin:4px 10px 8px;font-size:.9rem;text-align:center}
 
   footer{background:var(--plum);color:#eeddc8;padding:48px 0 calc(48px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   footer .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
@@ -433,14 +424,10 @@
           <p>Suscríbete a la newsletter y te llevas un 10 % de descuento en tu primer pedido con el código <strong>BIENVENIDA10</strong>. Te avisaremos de nuevas colecciones y pequeños lotes, sin spam.</p>
           <span class="code-chip">BIENVENIDA10</span>
         </div>
-        <form class="newsletter-form" id="newsletterForm">
-          <label for="newsletterEmail">Tu correo electrónico</label>
-          <div class="newsletter-row">
-            <input type="email" id="newsletterEmail" name="newsletterEmail" autocomplete="email" placeholder="tu@correo.es" required />
-            <button type="submit">Quiero mi 10 %</button>
-          </div>
-          <small>Al pulsar se abrirá tu correo para enviarnos la suscripción a cozyseasons.es@gmail.com. Introduce el código BIENVENIDA10 al pagar en Stripe.</small>
-        </form>
+        <div class="newsletter-embed">
+          <iframe src="https://d39e3196.sibforms.com/v2/serve/MUIFAEUAAAoP_Bk_nuanQbGFTaIXc2g-fg0f7klgb6DRj4wwkthTRnp0O_eFaSMZhCeDP3r8WCHUu8fVCJ9hAC-fbEDU9rfPVpSuS2du-wwbAxTNYxIpDfkjk6ClWC_DA9362D0YEJbUzafnR_Q6CCQmq3msfxqK6WjXM_OXc807lHmgPZsyxLOZ10G38Id2YlHYGy4LI3cUjvMMeg==" title="Formulario de suscripción a la newsletter de Cozy Seasons" loading="lazy" scrolling="auto"></iframe>
+          <small>Déjanos tu correo y te enviamos tu código BIENVENIDA10. Sin spam: puedes darte de baja cuando quieras.</small>
+        </div>
       </div>
     </div>
   </section>
@@ -846,25 +833,6 @@
     } else {
       copyAndOpenInstagram();
     }
-  });
-
-  document.getElementById("newsletterForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var email = document.getElementById("newsletterEmail").value.trim();
-    if (!email) return;
-    var subject = "Suscripción a la newsletter de Cozy Seasons";
-    var body = "Hola, Cozy Seasons 🕯️\n\n" +
-      "Quiero suscribirme a la newsletter con este correo: " + email + "\n\n" +
-      "Me apunto al 10 % de descuento en mi primer pedido con el código BIENVENIDA10.\n\n" +
-      "Gracias.";
-    showToast("Se abre tu correo para confirmar la suscripción");
-    var mailLink = document.createElement("a");
-    mailLink.href = "mailto:cozyseasons.es@gmail.com" +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body);
-    document.body.appendChild(mailLink);
-    mailLink.click();
-    document.body.removeChild(mailLink);
   });
 
   renderProducts("todo");
